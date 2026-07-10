@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://notofilia.com/sitemap.xml
+Sitemap: https://www.notofilia.com/sitemap.xml

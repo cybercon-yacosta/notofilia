@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<footer style="display:flex; flex-direction:column; align-items:center; gap:8px; padding:0 24px 48px;">
+  <span style="font-family:'Cormorant Garamond', serif; font-size:13px; letter-spacing:0.18em; text-transform:uppercase; color:#b7ab8a;">Copyright 2026 Notofilia. Todos los derechos reservados.</span>
+  <span style="font-family:'Cormorant Garamond', serif; font-style:italic; font-size:14px; color:rgba(216,207,184,0.65); max-width:520px; text-align:center;">{{ disclaimerText }}</span>
+  <span style="font-family:'Cormorant Garamond', serif; font-size:13px; letter-spacing:0.1em; color:#7d7360; text-align:center; margin-top:6px;"><strong style="font-weight:700; color:#b7ab8a;">Colección Virtual:</strong> {{ statsLine }}</span>
+</footer>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 700, &quot;height&quot;: 140}, &quot;disclaimer&quot;: {&quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;Todos los billetes mostrados en este sitio pertenecen a mi colección privada. Ninguno está a la venta. Simplemente comparto mi pasión por este pasatiempo con el mundo.&quot;, &quot;tsType&quot;: &quot;string&quot;}}">
+class Component extends DCLogic {
+  state = { stats: { banknotes: 39, countries: 3, pages: 50 } };
+
+  // Root/listing pages (not individual banknotes or profiles). Add a new
+  // entry here only when a new country/category landing page is created
+  // (not for every new banknote — those are picked up automatically).
+  KNOWN_ROOT_PATHS = [
+    "/", "/coleccion/", "/coleccion/reserva-federal/",
+    "/coleccion/departamento-del-tesoro-de-ee-uu/", "/coleccion/moneda-colonial/",
+    "/coleccion/colombia/", "/coleccion/colombia/banca-libre/", "/coleccion/puerto-rico/", "/coleccion/ecuador/"
+  ];
+  // Country folders under /coleccion/. Anything not in this map is counted
+  // as Estados Unidos. Add a line here when a new country folder is introduced.
+  COUNTRY_FOLDERS = { "colombia": true, "puerto-rico": true };
+
+  computeStatsFromSitemap(xmlText) {
+    const doc = new DOMParser().parseFromString(xmlText, "application/xml");
+    const locs = Array.from(doc.getElementsByTagName("loc")).map((n) => n.textContent.trim());
+    const paths = locs.map((u) => {
+      try { return new URL(u).pathname; } catch (e) { return u; }
+    });
+    const roots = new Set(this.KNOWN_ROOT_PATHS);
+    const total = paths.length;
+    const profileCount = paths.filter((p) => p.includes("/perfil-")).length;
+    const rootCount = paths.filter((p) => roots.has(p)).length;
+    const banknotes = Math.max(0, total - profileCount - rootCount);
+
+    let hasUS = false;
+    const countrySet = new Set();
+    paths.forEach((p) => {
+      if (roots.has(p)) return;
+      const segs = p.split("/").filter(Boolean);
+      if (segs[0] !== "coleccion") return;
+      const second = segs[1];
+      if (this.COUNTRY_FOLDERS[second]) countrySet.add(second);
+      else hasUS = true;
+    });
+    const countries = countrySet.size + (hasUS ? 1 : 0);
+
+    return { banknotes, countries: countries || 1, pages: total };
+  }
+
+  loadStats = async () => {
+    try {
+      const res = await fetch("sitemap.xml");
+      if (!res.ok) return;
+      const xmlText = await res.text();
+      const stats = this.computeStatsFromSitemap(xmlText);
+      if (stats.pages > 0) this.setState({ stats });
+    } catch (err) {
+      // keep fallback numbers if sitemap can't be read
+    }
+  };
+
+  componentDidMount() {
+    this.loadStats();
+  }
+
+  renderVals() {
+    const s = this.state.stats;
+    return {
+      disclaimerText: this.props.disclaimer ?? "Todos los billetes mostrados en este sitio pertenecen a mi colección privada. Ninguno está a la venta. Simplemente comparto mi pasión por este pasatiempo con el mundo.",
+      statsLine: s.banknotes + " billetes \u00b7 " + s.countries + " pa\u00edses \u00b7 " + s.pages + " p\u00e1ginas"
+    };
+  }
+}
+
+</script>
+</body>
+</html>

@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<nav aria-label="Navegación principal" ref="{{ navRef }}" style="{{ navStyle }}">
+
+  <a href="index.html" style="{{ brandLinkStyle }}" style-hover="opacity:1;">
+    <span style="font-family:'Montenegrin Gothic One', serif; font-weight:400; font-size:clamp(36px,4.8vw,48px); letter-spacing:0.08em; color:#EFE7D4; line-height:1;">NOTOFILIA</span>
+    <span style="font-family:'Cormorant Garamond', serif; font-style:italic; font-weight:500; font-size:12px; letter-spacing:0.12em; color:#cfc3a3; line-height:1;">Numismática y Notafilia</span>
+  </a>
+
+  <div style="{{ menuRowStyle }}">
+
+  <a href="index.html" style="color:#e7ddc4; text-decoration:none; font-size:15px; letter-spacing:0.16em; text-transform:uppercase; font-weight:600; flex-shrink:0;" style-hover="color:#ffffff;">{{ homeLabel }}</a>
+
+  <div style="position:relative;">
+    <button
+      onClick="{{ toggleMega }}"
+      aria-haspopup="true"
+      aria-expanded="{{ megaOpen }}"
+      style="all:unset; cursor:pointer; display:flex; align-items:center; gap:8px; color:#e7ddc4; font-size:15px; letter-spacing:0.16em; text-transform:uppercase; font-weight:600; font-family:'Cormorant Garamond', serif; white-space:nowrap;"
+      style-hover="color:#ffffff;"
+    >
+      {{ collectionLabel }}
+      <span style="font-size:11px; color:#b7ab8a; display:inline-block; transform:{{ caretTransform }}; transition:transform 0.15s ease;">&#9662;</span>
+    </button>
+
+    <sc-if value="{{ megaOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="position:fixed; inset:0; z-index:35;" onClick="{{ closeMega }}"></div>
+      <div style="{{ menuStyle }}">
+
+        <div style="padding:14px 24px; background:rgba(10,10,9,0.08); border-bottom:1px solid rgba(10,10,9,0.1); display:flex; align-items:center; justify-content:space-between;">
+          <span style="font-size:13px; letter-spacing:0.2em; text-transform:uppercase; color:#1c1a15; font-weight:700;">{{ notafiliaLabel }}</span>
+          <button onClick="{{ closeMega }}" aria-label="Cerrar menú" style="all:unset; cursor:pointer; width:28px; height:28px; display:flex; align-items:center; justify-content:center; color:#5c4e33; font-size:20px; line-height:1;" style-hover="color:#1c1a15;">&times;</button>
+        </div>
+
+        <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ true }}">
+
+          <div style="{{ subheaderStyle }}">
+            <span style="display:block; font-size:14px; letter-spacing:0.14em; text-transform:uppercase; color:#5c4e33; font-weight:600;">Colombia</span>
+          </div>
+
+          <div style="{{ colombiaGridStyle }}">
+
+            <div>
+              <a href="catalogo-colombia.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:17px; font-weight:600; color:#1c1a15; text-decoration:none; margin-bottom:10px;" style-hover="color:#5c4e33;">{{ sigloPasadoLabel }}</a>
+              <a href="billete-colombia-cartagena-1-real-1813.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">{{ cartagenaLabel }}</a>
+              <a href="billete-colombia-nueva-granada-1-peso-1861.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">Estados Unidos de Nueva Granada (1861)</a>
+              <a href="billete-colombia-estado-soberano-panama-3-pesos-1865.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">Estado Soberano de Panamá (1865)</a>
+              <a href="billete-colombia-republica-bolivar-1-2-pesos-1882.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">República Bolívar de Colombia (1882)</a>
+              <a href="billete-colombia-republica-1904-serie.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">República de Colombia (1904)</a>
+              <a href="billete-colombia-republica-1910-1915-emisiones.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">República de Colombia (1910&ndash;1915)</a>
+            </div>
+
+            <div>
+              <a href="catalogo-banca-libre.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:17px; font-weight:600; color:#1c1a15; text-decoration:none; margin-bottom:10px;" style-hover="color:#5c4e33;">Banca Libre</a>
+              <a href="billete-colombia-vicente-villa-e-hijos-5-pesos-1880s.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">Vicente B. Villa é Hijos (188X)</a>
+              <a href="billete-colombia-banco-de-pamplona-10-pesos-1884.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">El Banco de Pamplona (1883&ndash;1884)</a>
+              <a href="billete-colombia-banco-de-caldas-1-peso-1919.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">El Banco de Caldas (1919)</a>
+              <a href="billete-colombia-banco-de-barranquilla-50-centavos-1900.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">El Banco de Barranquilla (1900)</a>
+              <a href="billete-colombia-banco-de-medellin-50-centavos.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">El Banco de Medellín (188X)</a>
+              <a href="billete-colombia-banco-de-oriente-5-pesos-1888.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">El Banco de Oriente (1888)</a>
+              <a href="billete-colombia-banco-internacional-1-peso-1884.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">El Banco Internacional (1884)</a>
+              <a href="billete-colombia-banco-de-antioquia-libranza-10-centavos-1900.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">Banco de Antioquia, Libranza (1900)</a>
+              <a href="billete-colombia-banco-de-la-union-5-10-pesos-1883.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">El Banco de la Unión (1883)</a>
+              <a href="billete-colombia-banco-del-cauca-1-5-pesos-1888.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">El Banco del Cauca (1888)</a>
+              <a href="billete-colombia-banco-union-cartagena-1-peso-1880s.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">El Banco Unión (Cartagena, 188X)</a>
+              <a href="billete-colombia-banco-de-panama-1-5-pesos.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">El Banco de Panamá (188X)</a>
+            </div>
+
+            <div>
+              <a href="catalogo-emisiones-extranjero.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:17px; font-weight:600; color:#1c1a15; text-decoration:none; margin-bottom:10px;" style-hover="color:#5c4e33;">Emisiones en el Extranjero</a>
+              <a href="billete-guatemala-banco-colombiano-1-peso-1900.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">El Banco Colombiano, Guatemala (1900)</a>
+            </div>
+
+            <div>
+              <a href="billete-colombia-banco-nacional-25-pesos-1895.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:17px; font-weight:600; color:#1c1a15; text-decoration:none; margin-bottom:10px;" style-hover="color:#5c4e33;">El Banco Nacional</a>
+              <a href="billete-colombia-banco-nacional-25-pesos-1895.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">25 Pesos (1895) &middot; 10 Centavos (1893)</a>
+            </div>
+
+            <div>
+              <a href="billete-colombia-banco-de-la-republica-medio-peso-oro-specimen.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:17px; font-weight:600; color:#1c1a15; text-decoration:none; margin-bottom:10px;" style-hover="color:#5c4e33;">Banco de la República</a>
+              <a href="billete-colombia-banco-de-la-republica-medio-peso-oro-specimen.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">Medio Peso Oro (1948)</a>
+              <a href="billete-colombia-banco-de-la-republica-1-peso-specimen.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">Un Peso Oro/Plata (1929&ndash;1932)</a>
+              <a href="billete-colombia-banco-de-la-republica-2-pesos-oro.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">Dos Pesos Oro (1947, 1972)</a>
+              <a href="billete-colombia-banco-de-la-republica-5-pesos-plata-1941.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">Cinco Pesos Plata (1941)</a>
+              <a href="billete-colombia-banco-de-la-republica-10-pesos-oro.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">Diez Pesos Oro (1949&ndash;1961)</a>
+              <a href="billete-colombia-banco-de-la-republica-50-pesos-oro-specimen.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">Cincuenta Pesos Oro (1964, 1985)</a>
+              <a href="billete-colombia-banco-de-la-republica-100-pesos-oro.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">Cien Pesos Oro (1947, 1980, 1983)</a>
+              <a href="billete-colombia-banco-de-la-republica-200-pesos-oro-specimen.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">Doscientos Pesos Oro (1982, 1983, 1992)</a>
+              <a href="billete-colombia-banco-de-la-republica-500-pesos-oro-specimen.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">Quinientos Pesos Oro (1947, 1984, 1989, 1993)</a>
+              <a href="billete-colombia-banco-de-la-republica-1000-pesos.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">Mil Pesos — Bolívar y Gaitán (1990&ndash;2006)</a>
+              <a href="billete-colombia-banco-de-la-republica-2000-pesos-oro.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">Dos Mil Pesos Oro (1983)</a>
+              <a href="billete-colombia-banco-de-la-republica-5000-pesos-oro-specimen.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">Cinco Mil Pesos Oro (1986, 1987)</a>
+              <a href="billete-colombia-banco-de-la-republica-10000-pesos-specimen.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">Diez Mil Pesos (1994, 1995)</a>
+            </div>
+
+            <div>
+              <span style="display:block; font-size:17px; font-weight:600; color:#1c1a15; margin-bottom:10px;">Error de Impresión</span>
+              <a href="billete-colombia-banco-de-la-republica-50000-pesos.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">50 Mil Pesos (2016)</a>
+              <a href="billete-colombia-2000-pesos-error-mariposa.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">Dos Mil Pesos, Mariposa (2009)</a>
+              <a href="billete-colombia-2000-pesos-error-corte-descentrado.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">Dos Mil Pesos, Corte Descentrado (2009)</a>
+            </div>
+
+          </div>
+
+          <div style="{{ subheaderStyle }}">
+            <span style="display:block; font-size:14px; letter-spacing:0.14em; text-transform:uppercase; color:#5c4e33; font-weight:600;">{{ unitedStatesLabel }}</span>
+          </div>
+
+          <div style="{{ usGridStyle }}">
+
+            <div>
+              <a href="catalogo-moneda-colonial.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:17px; font-weight:600; color:#1c1a15; text-decoration:none; margin-bottom:10px;" style-hover="color:#5c4e33;">Moneda Colonial</a>
+              <a href="billete-provincia-de-pensilvania-colonial.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">Provincia de Pensilvania (1773)</a>
+            </div>
+
+            <div>
+              <a href="catalogo.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:17px; font-weight:600; color:#1c1a15; text-decoration:none; margin-bottom:10px;" style-hover="color:#5c4e33;">{{ obsoleteLabel }}</a>
+              <a href="billete-state-bank-new-brunswick.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">The State Bank at New Brunswick</a>
+              <a href="billete-citizens-bank-of-louisiana.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">Citizens' Bank of Louisiana</a>
+              <a href="billete-hagerstown-bank-maryland.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">The Hagerstown Bank</a>
+              <a href="billete-adrian-insurance-company-michigan.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">The Adrian Insurance Company</a>
+              <a href="billete-city-bank-new-haven.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">City Bank of New Haven</a>
+            </div>
+
+            <div>
+              <a href="departamento-del-tesoro-de-ee-uu.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:17px; font-weight:600; color:#1c1a15; text-decoration:none; margin-bottom:10px;" style-hover="color:#5c4e33;">{{ treasuryLabel }}</a>
+              <a href="billete-certificado-de-oro-10-dolares-1928.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">{{ goldCertLabel }}</a>
+              <a href="billete-un-dolar-sello-rojo-1928.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">{{ redSealLabel }}</a>
+              <a href="billete-cien-dolares-sello-rojo-1966.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">{{ redSeal100Label }}</a>
+            </div>
+
+            <div>
+              <a href="catalogo-reserva-federal.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:17px; font-weight:600; color:#1c1a15; text-decoration:none; margin-bottom:10px;" style-hover="color:#5c4e33;">{{ fedLabel }}</a>
+              <a href="billete-federal-reserve-bank-note-100-dolares-minneapolis-1929.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">{{ minneapolisLabel }}</a>
+              <a href="billete-diez-dolares-1934-distritos.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">{{ districtsLabel }}</a>
+              <a href="billete-veinte-dolares-hawaii-1934.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">{{ hawaiiLabel }}</a>
+              <a href="billete-plata-1-dolar-norte-africa-1935a.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">{{ northAfricaLabel }}</a>
+            </div>
+
+            <div>
+              <span style="display:block; font-size:17px; font-weight:600; color:#1c1a15; margin-bottom:10px;">{{ miscLabel }}</span>
+              <a href="billete-giori-press-test-note.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">{{ goriTestLabel }}</a>
+              <a href="catalogo-emisiones-promocionales.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">{{ ringlingLabel }}</a>
+            </div>
+
+          </div>
+
+          <div style="{{ subheaderStyle }}">
+            <span style="display:block; font-size:14px; letter-spacing:0.14em; text-transform:uppercase; color:#5c4e33; font-weight:600;">Puerto Rico</span>
+          </div>
+
+          <div style="{{ indentBlockStyle }}">
+            <a href="catalogo-puerto-rico.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:17px; font-weight:600; color:#1c1a15; text-decoration:none; margin-bottom:10px;" style-hover="color:#5c4e33;">Catálogo de Billetes de Puerto Rico</a>
+            <a href="billete-puerto-rico-tesoreria-nacional-25-pesos-1813.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">25 Pesos &mdash; Tesorería Nacional</a>
+            <a href="billete-puerto-rico-junta-central-cuba-1869.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">Junta Central de Cuba y Puerto Rico (1869)</a>
+            <a href="billete-puerto-rico-republica-de-cuba-1-peso-1869.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">La República de Cuba &mdash; Un Peso (1869)</a>
+            <a href="billete-puerto-rico-billete-de-canje-1-peso-1895.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">Billete de Canje &mdash; Un Peso (1895)</a>
+          </div>
+
+          <div style="{{ subheaderStyle }}">
+            <span style="display:block; font-size:14px; letter-spacing:0.14em; text-transform:uppercase; color:#5c4e33; font-weight:600;">Ecuador</span>
+          </div>
+
+          <div style="{{ indentBlockStyle }}">
+            <a href="catalogo-ecuador.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:17px; font-weight:600; color:#1c1a15; text-decoration:none; margin-bottom:10px;" style-hover="color:#5c4e33;">Catálogo de Billetes de Ecuador</a>
+            <a href="billete-ecuador-100-sucres-1993.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">Cien Sucres, Par de Serie Baja (1993)</a>
+          </div>
+
+        </sc-if>
+
+        <sc-if value="{{ isRegionPolymer }}" hint-placeholder-val="{{ false }}">
+
+          <div style="{{ subheaderStyle }}">
+            <span style="display:block; font-size:14px; letter-spacing:0.14em; text-transform:uppercase; color:#5c4e33; font-weight:600;">Billetes de Polímero Mundial</span>
+          </div>
+
+          <div style="{{ indentBlockStyle }}">
+            <a href="catalogo-polimero-mundial.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:17px; font-weight:600; color:#1c1a15; text-decoration:none; margin-bottom:10px;" style-hover="color:#5c4e33;">Catálogo de Polímero Mundial</a>
+          </div>
+
+        </sc-if>
+
+        <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex; align-items:stretch;">
+
+            <div style="width:230px; flex-shrink:0; padding:16px 0; border-right:1px solid rgba(10,10,9,0.1); background:rgba(10,10,9,0.03);">
+              <button onClick="{{ selectRegionColombia }}" style="{{ regionColombiaBtnStyle }}">
+                <span>Colombia</span>
+                <span style="font-size:16px; color:#b7ab8a;">&#8250;</span>
+              </button>
+                            <button onClick="{{ selectRegionUS }}" style="{{ regionUSBtnStyle }}">
+                <span>{{ unitedStatesLabel }}</span>
+                <span style="font-size:16px; color:#b7ab8a;">&#8250;</span>
+              </button>
+              <button onClick="{{ selectRegionPR }}" style="{{ regionPRBtnStyle }}">
+                <span>Puerto Rico</span>
+                <span style="font-size:16px; color:#b7ab8a;">&#8250;</span>
+              </button>
+              <button onClick="{{ selectRegionEcuador }}" style="{{ regionEcuadorBtnStyle }}">
+                <span>Ecuador</span>
+                <span style="font-size:16px; color:#b7ab8a;">&#8250;</span>
+              </button>
+              <button onClick="{{ selectRegionPolymer }}" style="{{ regionPolymerBtnStyle }}">
+                <span>Billetes de Polímero Mundial</span>
+                <span style="font-size:16px; color:#b7ab8a;">&#8250;</span>
+              </button>
+            </div>
+
+            <div style="flex:1; min-width:0; padding:22px 32px 30px;">
+
+              <sc-if value="{{ isRegionColombia }}" hint-placeholder-val="{{ true }}">
+                <div style="display:grid; grid-template-columns:repeat(6, 1fr); gap:24px;">
+                  <div>
+                    <a href="catalogo-colombia.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:17px; font-weight:600; color:#1c1a15; text-decoration:none; margin-bottom:10px;" style-hover="color:#5c4e33;">{{ sigloPasadoLabel }}</a>
+                    <a href="billete-colombia-cartagena-1-real-1813.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">{{ cartagenaLabel }}</a>
+                    <a href="billete-colombia-nueva-granada-1-peso-1861.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">Estados Unidos de Nueva Granada (1861)</a>
+                    <a href="billete-colombia-estado-soberano-panama-3-pesos-1865.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">Estado Soberano de Panamá (1865)</a>
+                    <a href="billete-colombia-republica-bolivar-1-2-pesos-1882.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">República Bolívar de Colombia (1882)</a>
+                    <a href="billete-colombia-republica-1904-serie.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">República de Colombia (1904)</a>
+                    <a href="billete-colombia-republica-1910-1915-emisiones.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">República de Colombia (1910&ndash;1915)</a>
+                  </div>
+                  <div>
+                    <a href="catalogo-banca-libre.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:17px; font-weight:600; color:#1c1a15; text-decoration:none; margin-bottom:10px;" style-hover="color:#5c4e33;">Banca Libre</a>
+                    <a href="billete-colombia-vicente-villa-e-hijos-5-pesos-1880s.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">Vicente B. Villa é Hijos (188X)</a>
+                    <a href="billete-colombia-banco-de-pamplona-10-pesos-1884.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">El Banco de Pamplona (1883&ndash;1884)</a>
+                    <a href="billete-colombia-banco-de-caldas-1-peso-1919.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">El Banco de Caldas (1919)</a>
+                    <a href="billete-colombia-banco-de-barranquilla-50-centavos-1900.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">El Banco de Barranquilla (1900)</a>
+                    <a href="billete-colombia-banco-de-medellin-50-centavos.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">El Banco de Medellín (188X)</a>
+                    <a href="billete-colombia-banco-de-oriente-5-pesos-1888.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">El Banco de Oriente (1888)</a>
+                    <a href="billete-colombia-banco-internacional-1-peso-1884.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">El Banco Internacional (1884)</a>
+                    <a href="billete-colombia-banco-de-antioquia-libranza-10-centavos-1900.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">Banco de Antioquia, Libranza (1900)</a>
+                    <a href="billete-colombia-banco-del-cauca-1-5-pesos-1888.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">El Banco del Cauca (1888)</a>
+                    <a href="billete-colombia-banco-de-la-union-5-10-pesos-1883.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">El Banco de la Unión (1883)</a>
+                    <a href="billete-colombia-banco-union-cartagena-1-peso-1880s.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">El Banco Unión (Cartagena, 188X)</a>
+                    <a href="billete-colombia-banco-de-panama-1-5-pesos.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">El Banco de Panamá (188X)</a>
+                  </div>
+                  <div>
+                    <a href="catalogo-emisiones-extranjero.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:17px; font-weight:600; color:#1c1a15; text-decoration:none; margin-bottom:10px;" style-hover="color:#5c4e33;">Emisiones en el Extranjero</a>
+                    <a href="billete-guatemala-banco-colombiano-1-peso-1900.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">El Banco Colombiano, Guatemala (1900)</a>
+                  </div>
+                  <div>
+                    <a href="billete-colombia-banco-nacional-25-pesos-1895.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:17px; font-weight:600; color:#1c1a15; text-decoration:none; margin-bottom:10px;" style-hover="color:#5c4e33;">El Banco Nacional</a>
+                    <a href="billete-colombia-banco-nacional-25-pesos-1895.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">25 Pesos (1895) &middot; 10 Centavos (1893)</a>
+                  </div>
+                  <div>
+                    <a href="billete-colombia-banco-de-la-republica-medio-peso-oro-specimen.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:17px; font-weight:600; color:#1c1a15; text-decoration:none; margin-bottom:10px;" style-hover="color:#5c4e33;">Banco de la República</a>
+                    <a href="billete-colombia-banco-de-la-republica-medio-peso-oro-specimen.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">Medio Peso Oro (1948)</a>
+                    <a href="billete-colombia-banco-de-la-republica-1-peso-specimen.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">Un Peso Oro/Plata (1929&ndash;1932)</a>
+                    <a href="billete-colombia-banco-de-la-republica-2-pesos-oro.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">Dos Pesos Oro (1947, 1972)</a>
+                    <a href="billete-colombia-banco-de-la-republica-5-pesos-plata-1941.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">Cinco Pesos Plata (1941)</a>
+                    <a href="billete-colombia-banco-de-la-republica-10-pesos-oro.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">Diez Pesos Oro (1949&ndash;1961)</a>
+                    <a href="billete-colombia-banco-de-la-republica-50-pesos-oro-specimen.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">Cincuenta Pesos Oro (1964, 1985)</a>
+                    <a href="billete-colombia-banco-de-la-republica-100-pesos-oro.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">Cien Pesos Oro (1947, 1980, 1983)</a>
+                    <a href="billete-colombia-banco-de-la-republica-200-pesos-oro-specimen.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">Doscientos Pesos Oro (1982, 1983, 1992)</a>
+                    <a href="billete-colombia-banco-de-la-republica-500-pesos-oro-specimen.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">Quinientos Pesos Oro (1947, 1984, 1989, 1993)</a>
+                    <a href="billete-colombia-banco-de-la-republica-1000-pesos.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">Mil Pesos — Bolívar y Gaitán (1990&ndash;2006)</a>
+                    <a href="billete-colombia-banco-de-la-republica-2000-pesos-oro.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">Dos Mil Pesos Oro (1983)</a>
+                    <a href="billete-colombia-banco-de-la-republica-5000-pesos-oro-specimen.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">Cinco Mil Pesos Oro (1986, 1987)</a>
+                    <a href="billete-colombia-banco-de-la-republica-10000-pesos-specimen.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">Diez Mil Pesos (1994, 1995)</a>
+                  </div>
+                  <div>
+                    <span style="display:block; font-size:17px; font-weight:600; color:#1c1a15; margin-bottom:10px;">Error de Impresión</span>
+                    <a href="billete-colombia-banco-de-la-republica-50000-pesos.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">50 Mil Pesos (2016)</a>
+                    <a href="billete-colombia-2000-pesos-error-mariposa.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">Dos Mil Pesos, Mariposa (2009)</a>
+                    <a href="billete-colombia-2000-pesos-error-corte-descentrado.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">Dos Mil Pesos, Corte Descentrado (2009)</a>
+                  </div>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{ isRegionUS }}" hint-placeholder-val="{{ false }}">
+                <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:30px;">
+                  <div>
+                    <a href="catalogo-moneda-colonial.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:17px; font-weight:600; color:#1c1a15; text-decoration:none; margin-bottom:10px;" style-hover="color:#5c4e33;">Moneda Colonial</a>
+                    <a href="billete-provincia-de-pensilvania-colonial.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">Provincia de Pensilvania (1773)</a>
+                  </div>
+                  <div>
+                    <a href="catalogo.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:17px; font-weight:600; color:#1c1a15; text-decoration:none; margin-bottom:10px;" style-hover="color:#5c4e33;">{{ obsoleteLabel }}</a>
+                    <a href="billete-state-bank-new-brunswick.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">The State Bank at New Brunswick</a>
+                    <a href="billete-citizens-bank-of-louisiana.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">Citizens' Bank of Louisiana</a>
+                    <a href="billete-hagerstown-bank-maryland.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">The Hagerstown Bank</a>
+                    <a href="billete-adrian-insurance-company-michigan.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">The Adrian Insurance Company</a>
+                    <a href="billete-city-bank-new-haven.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">City Bank of New Haven</a>
+                  </div>
+                  <div>
+                    <a href="departamento-del-tesoro-de-ee-uu.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:17px; font-weight:600; color:#1c1a15; text-decoration:none; margin-bottom:10px;" style-hover="color:#5c4e33;">{{ treasuryLabel }}</a>
+                    <a href="billete-certificado-de-oro-10-dolares-1928.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">{{ goldCertLabel }}</a>
+                    <a href="billete-un-dolar-sello-rojo-1928.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">{{ redSealLabel }}</a>
+                    <a href="billete-cien-dolares-sello-rojo-1966.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">{{ redSeal100Label }}</a>
+                  </div>
+                  <div>
+                    <a href="catalogo-reserva-federal.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:17px; font-weight:600; color:#1c1a15; text-decoration:none; margin-bottom:10px;" style-hover="color:#5c4e33;">{{ fedLabel }}</a>
+                    <a href="billete-federal-reserve-bank-note-100-dolares-minneapolis-1929.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">{{ minneapolisLabel }}</a>
+                    <a href="billete-diez-dolares-1934-distritos.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">{{ districtsLabel }}</a>
+                    <a href="billete-veinte-dolares-hawaii-1934.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">{{ hawaiiLabel }}</a>
+                    <a href="billete-plata-1-dolar-norte-africa-1935a.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">{{ northAfricaLabel }}</a>
+                  </div>
+                  <div>
+                    <span style="display:block; font-size:17px; font-weight:600; color:#1c1a15; margin-bottom:10px;">{{ miscLabel }}</span>
+                    <a href="billete-giori-press-test-note.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">{{ goriTestLabel }}</a>
+                    <a href="catalogo-emisiones-promocionales.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">{{ ringlingLabel }}</a>
+                  </div>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{ isRegionPR }}" hint-placeholder-val="{{ false }}">
+                <div>
+                  <a href="catalogo-puerto-rico.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:17px; font-weight:600; color:#1c1a15; text-decoration:none; margin-bottom:10px;" style-hover="color:#5c4e33;">Catálogo de Billetes de Puerto Rico</a>
+                  <a href="billete-puerto-rico-tesoreria-nacional-25-pesos-1813.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">25 Pesos &mdash; Tesorería Nacional</a>
+                  <a href="billete-puerto-rico-junta-central-cuba-1869.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">Junta Central de Cuba y Puerto Rico (1869)</a>
+                  <a href="billete-puerto-rico-republica-de-cuba-1-peso-1869.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">La República de Cuba &mdash; Un Peso (1869)</a>
+                  <a href="billete-puerto-rico-billete-de-canje-1-peso-1895.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">Billete de Canje &mdash; Un Peso (1895)</a>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{ isRegionEcuador }}" hint-placeholder-val="{{ false }}">
+                <div>
+                  <a href="catalogo-ecuador.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:17px; font-weight:600; color:#1c1a15; text-decoration:none; margin-bottom:10px;" style-hover="color:#5c4e33;">Catálogo de Billetes de Ecuador</a>
+                  <a href="billete-ecuador-100-sucres-1993.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">Cien Sucres, Par de Serie Baja (1993)</a>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{ isRegionPolymer }}" hint-placeholder-val="{{ false }}">
+                <div>
+                  <a href="catalogo-polimero-mundial.dc.html" onClick="{{ closeMega }}" style="display:block; font-size:17px; font-weight:600; color:#1c1a15; text-decoration:none; margin-bottom:10px;" style-hover="color:#5c4e33;">Catálogo de Polímero Mundial</a>
+                </div>
+              </sc-if>
+
+            </div>
+          </div>
+        </sc-if>
+
+      </div>
+    </sc-if>
+  </div>
+
+  <div style="position:relative;">
+    <button
+      onClick="{{ togglePerfil }}"
+      aria-haspopup="true"
+      aria-expanded="{{ perfilOpen }}"
+      style="all:unset; cursor:pointer; display:flex; align-items:center; gap:8px; color:#e7ddc4; font-size:15px; letter-spacing:0.16em; text-transform:uppercase; font-weight:600; font-family:'Cormorant Garamond', serif; white-space:nowrap;"
+      style-hover="color:#ffffff;"
+    >
+      {{ perfilLabel }}
+      <span style="font-size:11px; color:#b7ab8a; display:inline-block; transform:{{ perfilCaretTransform }}; transition:transform 0.15s ease;">&#9662;</span>
+    </button>
+
+    <sc-if value="{{ perfilOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="position:fixed; inset:0; z-index:35;" onClick="{{ closePerfil }}"></div>
+      <div style="{{ perfilMenuStyle }}">
+
+        <div style="padding:14px 24px; background:rgba(10,10,9,0.08); border-bottom:1px solid rgba(10,10,9,0.1); display:flex; align-items:center; justify-content:space-between;">
+          <span style="font-size:13px; letter-spacing:0.2em; text-transform:uppercase; color:#1c1a15; font-weight:700;">{{ perfilLabel }}</span>
+          <button onClick="{{ closePerfil }}" aria-label="Cerrar menú" style="all:unset; cursor:pointer; width:28px; height:28px; display:flex; align-items:center; justify-content:center; color:#5c4e33; font-size:20px; line-height:1;" style-hover="color:#1c1a15;">&times;</button>
+        </div>
+
+        <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ true }}">
+
+          <div style="{{ subheaderStyle }}">
+            <span style="display:block; font-size:14px; letter-spacing:0.14em; text-transform:uppercase; color:#5c4e33; font-weight:600;">Colombia</span>
+          </div>
+
+          <div style="{{ indentBlockStyle }}">
+            <a href="perfil-german-gutierrez-de-pineres.dc.html" onClick="{{ closePerfil }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">José Germán Gutiérrez de Piñeres y Cárcamo</a>
+            <a href="perfil-rafael-nunez.dc.html" onClick="{{ closePerfil }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">Rafael Núñez Moledo</a>
+          </div>
+
+          <div style="{{ subheaderStyle }}">
+            <span style="display:block; font-size:14px; letter-spacing:0.14em; text-transform:uppercase; color:#5c4e33; font-weight:600;">Puerto Rico</span>
+          </div>
+
+          <div style="{{ indentBlockStyle }}">
+            <a href="perfil-alejandro-ramirez.dc.html" onClick="{{ closePerfil }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">Alejandro Ramírez y Blanco</a>
+            <a href="perfil-jose-morales-lemus.dc.html" onClick="{{ closePerfil }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">José Morales Lemus</a>
+          </div>
+
+        </sc-if>
+
+        <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex; align-items:stretch;">
+
+            <div style="width:200px; flex-shrink:0; padding:16px 0; border-right:1px solid rgba(10,10,9,0.1); background:rgba(10,10,9,0.03);">
+              <button onClick="{{ selectPerfilRegionColombia }}" style="{{ perfilRegionColombiaBtnStyle }}">
+                <span>Colombia</span>
+                <span style="font-size:16px; color:#b7ab8a;">&#8250;</span>
+              </button>
+              <button onClick="{{ selectPerfilRegionPR }}" style="{{ perfilRegionPRBtnStyle }}">
+                <span>Puerto Rico</span>
+                <span style="font-size:16px; color:#b7ab8a;">&#8250;</span>
+              </button>
+            </div>
+
+            <div style="flex:1; min-width:0; padding:22px 32px 28px;">
+
+              <sc-if value="{{ isPerfilRegionColombia }}" hint-placeholder-val="{{ true }}">
+                <div>
+                  <a href="perfil-german-gutierrez-de-pineres.dc.html" onClick="{{ closePerfil }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0; white-space:nowrap;" style-hover="color:#1c1a15;">José Germán Gutiérrez de Piñeres y Cárcamo</a>
+                  <a href="perfil-rafael-nunez.dc.html" onClick="{{ closePerfil }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0;" style-hover="color:#1c1a15;">Rafael Núñez Moledo</a>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{ isPerfilRegionPR }}" hint-placeholder-val="{{ false }}">
+                <div>
+                  <a href="perfil-alejandro-ramirez.dc.html" onClick="{{ closePerfil }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0; white-space:nowrap;" style-hover="color:#1c1a15;">Alejandro Ramírez y Blanco</a>
+                  <a href="perfil-jose-morales-lemus.dc.html" onClick="{{ closePerfil }}" style="display:block; font-size:15px; color:#5c4e33; text-decoration:none; padding:11px 0; white-space:nowrap;" style-hover="color:#1c1a15;">José Morales Lemus</a>
+                </div>
+              </sc-if>
+
+            </div>
+          </div>
+        </sc-if>
+
+      </div>
+    </sc-if>
+  </div>
+
+  </div>
+
+</nav>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 480, &quot;height&quot;: 60}, &quot;lang&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;default&quot;: &quot;es&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;options&quot;: [&quot;es&quot;, &quot;en&quot;]}}">
+class Component extends DCLogic {
+  state = { megaOpen: false, perfilOpen: false, isMobile: false, navHeight: 60, selectedRegion: "colombia", selectedPerfilRegion: "colombia" };
+  navRef = React.createRef();
+
+  texts = {
+    es: {
+      home: "Home",
+      collection: "Colección Virtual",
+      comingSoon: "Próximamente",
+      obsolete: "Billete Obsoleto",
+      treasury: "Departamento del Tesoro de EE. UU.",
+      goldCert: "Certificado de Oro — Serie de 1928",
+      redSeal: "Un Dólar — \u201cSello Rojo\u201d (1928)",
+      redSeal100: "Cien Dólares — \u201cSello Rojo\u201d (1966)",
+      goriTest: "Nota de Prueba de la Prensa Giori",
+      ringling: "Scrip Ringling Bros. — Baraboo (1933)",
+      misc: "Misceláneos",
+      northAfrica: "Un Dólar — \u201cNorte de África\u201d (1935-A)",
+      fed: "Sistema de la Reserva Federal",
+      hawaii: "Veinte Dólares — Emisión \u201cHawái\u201d (1934-A)",
+      minneapolis: "Cien Dólares — Minneapolis (1929)",
+      districts: "Diez Dólares — Cuatro Distritos (1934)",
+      unitedStates: "Estados Unidos",
+      notafilia: "Notafilia",
+      sigloPasado: "Siglo Pasado",
+      cartagena: "Cartagena de Indias (1811–1815)",
+      perfilHistorico: "Perfil Histórico",
+      allNotes: "Todos los Billetes"
+    },
+    en: {
+      home: "Home",
+      collection: "Virtual Collection",
+      comingSoon: "Coming soon",
+      obsolete: "Obsolete Banknotes",
+      unitedStates: "United States",
+      treasury: "United States Treasury Department",
+      goldCert: "Gold Certificate — 1928 Series",
+      redSeal: "One Dollar — \u201cRed Seal\u201d (1928)",
+      redSeal100: "One Hundred Dollars — \u201cRed Seal\u201d (1966)",
+      goriTest: "Giori Press Test Note",
+      ringling: "Ringling Bros. Scrip — Baraboo (1933)",
+      misc: "Misc",
+      northAfrica: "One Dollar — \u201cNorth Africa\u201d (1935-A)",
+      fed: "Federal Reserve System",
+      hawaii: "Twenty Dollars — \u201cHawaii\u201d Overprint (1934-A)",
+      minneapolis: "One Hundred Dollars — Minneapolis (1929)",
+      districts: "Ten Dollars — Four Districts (1934)",
+      notafilia: "Notaphily",
+      sigloPasado: "Last Century",
+      cartagena: "Cartagena de Indias (1811–1815)",
+      perfilHistorico: "Historical Profile",
+      allNotes: "All Banknotes"
+    }
+  };
+
+  toggleMega = () => this.setState(s => ({ megaOpen: !s.megaOpen, perfilOpen: false }));
+  closeMega = () => this.setState({ megaOpen: false });
+
+  togglePerfil = () => this.setState(s => ({ perfilOpen: !s.perfilOpen, megaOpen: false }));
+  closePerfil = () => this.setState({ perfilOpen: false });
+
+  selectRegion = (region) => this.setState({ selectedRegion: region });
+  selectRegionColombia = () => this.selectRegion("colombia");
+  selectRegionUS = () => this.selectRegion("unitedstates");
+  selectRegionPR = () => this.selectRegion("puertorico");
+  selectRegionEcuador = () => this.selectRegion("ecuador");
+  selectRegionPolymer = () => this.selectRegion("polymer");
+
+  selectPerfilRegion = (region) => this.setState({ selectedPerfilRegion: region });
+  selectPerfilRegionColombia = () => this.selectPerfilRegion("colombia");
+  selectPerfilRegionPR = () => this.selectPerfilRegion("puertorico");
+
+  onKeyDown = (e) => {
+    if (e.key === "Escape" && this.state.megaOpen) this.closeMega();
+    if (e.key === "Escape" && this.state.perfilOpen) this.closePerfil();
+  };
+
+  measure = () => {
+    const isMobile = window.innerWidth <= 860;
+    const navHeight = this.navRef.current ? this.navRef.current.offsetHeight : 60;
+    this.setState({ isMobile, navHeight });
+  };
+
+  componentDidMount() {
+    document.addEventListener("keydown", this.onKeyDown);
+    window.addEventListener("resize", this.measure);
+    this.measure();
+  }
+
+  componentWillUnmount() {
+    document.removeEventListener("keydown", this.onKeyDown);
+    window.removeEventListener("resize", this.measure);
+  }
+
+  regionBtnStyle(active) {
+    return `all:unset; box-sizing:border-box; display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%; cursor:pointer; padding:14px 24px; font-family:'Cormorant Garamond', serif; font-size:16px; font-weight:${active ? "700" : "500"}; color:${active ? "#1c1a15" : "#5c4e33"}; background:${active ? "rgba(10,10,9,0.06)" : "transparent"}; border-left:3px solid ${active ? "#5c4e33" : "transparent"};`;
+  }
+
+  renderVals() {
+    const open = this.state.megaOpen;
+    const { isMobile, navHeight, selectedRegion, selectedPerfilRegion } = this.state;
+    const lang = this.props.lang === "en" ? "en" : "es";
+    const t = this.texts[lang];
+
+    const navStyle = "position:relative; z-index:40; display:flex; flex-direction:column; background:rgba(10,10,9,0.6); backdrop-filter:blur(6px); border-bottom:1px solid rgba(231,222,201,0.18); font-family:'Cormorant Garamond', serif; box-sizing:border-box;";
+
+    const brandLinkStyle = isMobile
+      ? "display:flex; flex-direction:column; align-items:center; gap:1px; text-decoration:none; padding:10px 16px 2px; opacity:0.92; transition:opacity 0.15s ease;"
+      : "display:flex; flex-direction:column; align-items:center; gap:2px; text-decoration:none; padding:12px 32px 2px; opacity:0.92; transition:opacity 0.15s ease;";
+
+    const menuRowStyle = isMobile
+      ? "display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:10px 18px; padding:6px 16px 14px;"
+      : "display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:14px 32px; padding:6px 32px 16px;";
+
+    const menuStyle = isMobile
+      ? `position:fixed; top:${navHeight}px; left:8px; right:8px; z-index:41; max-height:calc(100vh - ${navHeight + 16}px); overflow-y:auto; background:#F3ECD8; border:1px solid rgba(10,10,9,0.1); border-radius:3px; box-shadow:0 30px 60px rgba(0,0,0,0.55);`
+      : "position:absolute; top:calc(100% + 16px); left:0; z-index:41; width:min(980px, 94vw); max-height:min(560px, calc(100vh - 140px)); overflow-y:auto; background:#F3ECD8; border:1px solid rgba(10,10,9,0.1); border-radius:3px; box-shadow:0 30px 60px rgba(0,0,0,0.55);";
+
+    const subheaderStyle = isMobile
+      ? "padding:14px 20px 4px 20px; border-bottom:1px solid rgba(10,10,9,0.08);"
+      : "padding:16px 30px 4px 40px; border-bottom:1px solid rgba(10,10,9,0.08);";
+
+    const indentBlockStyle = isMobile
+      ? "padding:10px 20px 22px 28px;"
+      : "padding:12px 30px 28px 40px;";
+
+    const usGridStyle = isMobile
+      ? "display:grid; grid-template-columns:1fr; gap:22px; padding:10px 20px 22px 28px;"
+      : "display:grid; grid-template-columns:repeat(5, 1fr); gap:26px; padding:12px 30px 28px 40px;";
+
+    const colombiaGridStyle = isMobile
+      ? "display:grid; grid-template-columns:1fr; gap:22px; padding:10px 20px 22px 28px;"
+      : "display:grid; grid-template-columns:repeat(6, 1fr); gap:22px; padding:12px 26px 28px 36px;";
+
+    const perfilOpen = this.state.perfilOpen;
+    const perfilMenuStyle = isMobile
+      ? `position:fixed; top:${navHeight}px; left:8px; right:8px; z-index:41; max-height:calc(100vh - ${navHeight + 16}px); overflow-y:auto; background:#F3ECD8; border:1px solid rgba(10,10,9,0.1); border-radius:3px; box-shadow:0 30px 60px rgba(0,0,0,0.55);`
+      : "position:absolute; top:calc(100% + 16px); left:0; z-index:41; width:min(560px, 90vw); background:#F3ECD8; border:1px solid rgba(10,10,9,0.1); border-radius:3px; box-shadow:0 30px 60px rgba(0,0,0,0.55); overflow:hidden;";
+
+    return {
+      megaOpen: open,
+      toggleMega: this.toggleMega,
+      closeMega: this.closeMega,
+      caretTransform: open ? "rotate(180deg)" : "rotate(0deg)",
+      perfilOpen,
+      togglePerfil: this.togglePerfil,
+      closePerfil: this.closePerfil,
+      perfilCaretTransform: perfilOpen ? "rotate(180deg)" : "rotate(0deg)",
+      perfilMenuStyle,
+      perfilLabel: t.perfilHistorico,
+      navRef: this.navRef,
+      navStyle,
+      brandLinkStyle,
+      menuRowStyle,
+      menuStyle,
+      subheaderStyle,
+      indentBlockStyle,
+      usGridStyle,
+      colombiaGridStyle,
+      isMobile,
+      isDesktop: !isMobile,
+      selectRegionColombia: this.selectRegionColombia,
+      selectRegionUS: this.selectRegionUS,
+      selectRegionPR: this.selectRegionPR,
+      isRegionColombia: selectedRegion === "colombia",
+      isRegionUS: selectedRegion === "unitedstates",
+      isRegionPR: selectedRegion === "puertorico",
+      regionColombiaBtnStyle: this.regionBtnStyle(selectedRegion === "colombia"),
+      regionUSBtnStyle: this.regionBtnStyle(selectedRegion === "unitedstates"),
+      regionPRBtnStyle: this.regionBtnStyle(selectedRegion === "puertorico"),
+      selectRegionEcuador: this.selectRegionEcuador,
+      isRegionEcuador: selectedRegion === "ecuador",
+      regionEcuadorBtnStyle: this.regionBtnStyle(selectedRegion === "ecuador"),
+      selectRegionPolymer: this.selectRegionPolymer,
+      isRegionPolymer: selectedRegion === "polymer",
+      regionPolymerBtnStyle: this.regionBtnStyle(selectedRegion === "polymer"),
+      selectPerfilRegionColombia: this.selectPerfilRegionColombia,
+      selectPerfilRegionPR: this.selectPerfilRegionPR,
+      isPerfilRegionColombia: selectedPerfilRegion === "colombia",
+      isPerfilRegionPR: selectedPerfilRegion === "puertorico",
+      perfilRegionColombiaBtnStyle: this.regionBtnStyle(selectedPerfilRegion === "colombia"),
+      perfilRegionPRBtnStyle: this.regionBtnStyle(selectedPerfilRegion === "puertorico"),
+      homeLabel: t.home,
+      collectionLabel: t.collection,
+      comingSoonLabel: t.comingSoon,
+      obsoleteLabel: t.obsolete,
+      treasuryLabel: t.treasury,
+      goldCertLabel: t.goldCert,
+      redSealLabel: t.redSeal,
+      redSeal100Label: t.redSeal100,
+      goriTestLabel: t.goriTest,
+      ringlingLabel: t.ringling,
+      miscLabel: t.misc,
+      northAfricaLabel: t.northAfrica,
+      fedLabel: t.fed,
+      hawaiiLabel: t.hawaii,
+      minneapolisLabel: t.minneapolis,
+      districtsLabel: t.districts,
+      unitedStatesLabel: t.unitedStates,
+      notafiliaLabel: t.notafilia,
+      sigloPasadoLabel: t.sigloPasado,
+      cartagenaLabel: t.cartagena
+    };
+  }
+}
+
+</script>
+</body>
+</html>
